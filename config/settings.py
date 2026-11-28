@@ -86,15 +86,15 @@ DATABASES = {
     "default": {
         #"ENGINE": "django.db.backends.postgresql_psycopg2",
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": os.getenv("NAME"),
+        "NAME": os.getenv("DB_NAME"),
 
-        "USER": os.getenv("USER"),
+        "USER": os.getenv("DB_USER"),
 
-        "PASSWORD": os.getenv("PASSWORD"),
+        "PASSWORD": os.getenv("DB_PASSWORD"),
 
-        "HOST": os.getenv("HOST"),
+        "HOST": os.getenv("DB_HOST"),
 
-        "PORT": os.getenv("PORT"),
+        "PORT": os.getenv("DB_PORT"),
 
         "OPTIONS": {
             "options": "-c search_path=public",
@@ -138,12 +138,14 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
 
-STATICFILES_DIRS = (
-    BASE_DIR / "atom/static",
-    "man/static",
-)
+STATIC_URL = "/static/"
+
+STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
+
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, "static"),
+]
 
 
 #EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
