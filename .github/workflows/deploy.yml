@@ -76,8 +76,7 @@ jobs:
           command_timeout: 10m
           script: |
             set -e
-            cd /home/petr_vpa/track_habit
-            
+            cd /home/petr_vpa/track_habit            
             source venv/bin/activate
             git pull origin main
             pip install -r requirements.txt
